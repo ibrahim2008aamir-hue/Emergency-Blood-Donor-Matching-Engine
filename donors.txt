@@ -1,0 +1,6 @@
+101 Ali_Raza O- Central 120 1 0300-1112233
+102 Sara_Khan A+ North 95 1 0301-4445566
+103 Bilal_Ahmed B+ Central 45 1 0302-7778899
+104 Zainab_Malik O+ South 150 1 0303-9990011
+105 Hamza_Tariq AB- Central 200 0 0304-1234567
+106 Ayesha_Noor A- North 110 1 0305-7654321
