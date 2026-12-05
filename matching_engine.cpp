@@ -1,45 +1,76 @@
-#include "matching_engine.h"
+#include "donor.h"
+#include <iostream>
+#include <string>
 
-bool isBloodCompatible(const std::string& donorBlood, const std::string& recipientBlood) {
-    if (donorBlood == "O-") return true;
-    if (donorBlood == "O+") {
-        return (recipientBlood == "O+" || recipientBlood == "A+" || 
-                recipientBlood == "B+" || recipientBlood == "AB+");
+using namespace std;
+
+bool isBloodCompatible(const string& donorType, const string& patientType) {
+    if (donorType == "O-") return true;
+    if (donorType == "O+") {
+        return (patientType == "O+" || patientType == "A+" ||
+                patientType == "B+" || patientType == "AB+");
     }
-    if (donorBlood == "A-") {
-        return (recipientBlood == "A-" || recipientBlood == "A+" || 
-                recipientBlood == "AB-" || recipientBlood == "AB+");
+    if (donorType == "A-") {
+        return (patientType == "A-" || patientType == "A+" ||
+                patientType == "AB-" || patientType == "AB+");
     }
-    if (donorBlood == "A+") {
-        return (recipientBlood == "A+" || recipientBlood == "AB+");
+    if (donorType == "A+") {
+        return (patientType == "A+" || patientType == "AB+");
     }
-    if (donorBlood == "B-") {
-        return (recipientBlood == "B-" || recipientBlood == "B+" || 
-                recipientBlood == "AB-" || recipientBlood == "AB+");
+    if (donorType == "B-") {
+        return (patientType == "B-" || patientType == "B+" ||
+                patientType == "AB-" || patientType == "AB+");
     }
-    if (donorBlood == "B+") {
-        return (recipientBlood == "B+" || recipientBlood == "AB+");
+    if (donorType == "B+") {
+        return (patientType == "B+" || patientType == "AB+");
     }
-    if (donorBlood == "AB-") {
-        return (recipientBlood == "AB-" || recipientBlood == "AB+");
+    if (donorType == "AB-") {
+        return (patientType == "AB-" || patientType == "AB+");
     }
-    if (donorBlood == "AB+") {
-        return (recipientBlood == "AB+");
+    if (donorType == "AB+") {
+        return (patientType == "AB+");
     }
     return false;
 }
 
-std::vector<Donor> findMatchingDonors(
-    const std::vector<Donor>& donors,
-    const std::string& recipientBlood,
-    const std::string& city) {
-    
-    std::vector<Donor> matches;
-    for (const auto& donor : donors) {
-        bool cityMatches = city.empty() || (donor.city == city);
-        if (donor.isAvailable && cityMatches && isBloodCompatible(donor.bloodGroup, recipientBlood)) {
-            matches.push_back(donor);
+int findAndRankMatches(Donor* donors, int count, const string& patientBlood,
+                       const string& patientZone, Donor* matchedResults) {
+    int matchCount = 0;
+    Donor* ptr = donors;
+    Donor* resPtr = matchedResults;
+
+    for (int i = 0; i < count; i++, ptr++) {
+        if (ptr->isAvailable && ptr->daysSinceLastDon >= 90 &&
+            isBloodCompatible(ptr->bloodType, patientBlood)) {
+            
+            *resPtr = *ptr;
+            int score = 60; // Base compatibility score
+
+            if (ptr->bloodType == patientBlood) {
+                score += 25; // Exact blood match bonus
+            }
+            if (ptr->zone == patientZone) {
+                score += 25; // Same zone bonus (max 110/110)
+            }
+
+            resPtr->matchScore = score;
+            resPtr++;
+            matchCount++;
         }
     }
-    return matches;
+
+    // Pointer-based bubble sort (highest matchScore first)
+    for (int i = 0; i < matchCount - 1; i++) {
+        for (int j = 0; j < matchCount - i - 1; j++) {
+            Donor* curr = matchedResults + j;
+            Donor* next = matchedResults + j + 1;
+            if (curr->matchScore < next->matchScore) {
+                Donor temp = *curr;
+                *curr = *next;
+                *next = temp;
+            }
+        }
+    }
+
+    return matchCount;
 }
