@@ -17,7 +17,7 @@ A C++ console-based application built to connect emergency blood recipients with
    ```
 2. **Compile the C++ files:**
    ```bash
-   g++ main.cpp file_handler.cpp matching_engine.cpp -o blood_donor_engine
+   g++ main.cpp file_handler.cpp matching_engine.cpp analysis.cpp -o blood_donor_engine
    ```
 3. **Run the executable:**
    ```bash
