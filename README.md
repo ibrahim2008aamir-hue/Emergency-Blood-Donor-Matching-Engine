@@ -81,6 +81,7 @@ Make sure `donors.txt` is present in the working directory before running the pr
 
 ### 1. Ibrahim Aamir
 **GitHub:** [ibrahim2008aamir-hue](https://github.com/ibrahim2008aamir-hue)
+09-131262-031
 
 Responsibilities:
 - Designed the donor structure and sample dataset.
@@ -89,6 +90,7 @@ Responsibilities:
 
 ### 2. Umama
 **GitHub:** [Umama-amir7](https://github.com/Umama-amir7)
+09-131262-089
 
 Responsibilities:
 - Developed the main menu and program interface.
@@ -97,13 +99,12 @@ Responsibilities:
 
 ### 3. Abeer
 **GitHub:** [abeergillani](https://github.com/abeergillani)
+09-131262-009
 
 Responsibilities:
 - Contributed to main menu integration.
 - Implemented donor registration menu functionality.
 - Contributed to blood shortage report options.
-
-**Note:** Add each member's university registration number before final submission.
 
 ## Development and Collaboration
 
